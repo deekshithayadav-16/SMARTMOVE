@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="SMARTMOVE AI logo">
+  <defs>
+    <linearGradient id="smBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0E1A2E"/>
+      <stop offset="100%" stop-color="#070D19"/>
+    </linearGradient>
+    <linearGradient id="smBorder" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00D5D8" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#167DFF" stop-opacity="0.48"/>
+    </linearGradient>
+    <linearGradient id="smRoute" x1="16" y1="14" x2="48" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00D5D8"/>
+      <stop offset="52%" stop-color="#167DFF"/>
+      <stop offset="100%" stop-color="#A78BFA"/>
+    </linearGradient>
+    <filter id="smGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Rounded geometric housing -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#smBg)" stroke="url(#smBorder)" stroke-width="1.6"/>
+
+  <!-- Subtle outer track echo -->
+  <path
+    d="M44 17H26C19.9 17 15 21.3 15 26.5C15 31.7 19.9 35.8 26 35.8H38C44.1 35.8 49 39.8 49 44.8C49 49.6 44.1 53 38 53H20"
+    stroke="#167DFF"
+    stroke-width="2"
+    stroke-linecap="round"
+    opacity="0.2"
+  />
+
+  <!-- Stylized S-shaped smart mobility route path -->
+  <path
+    d="M43 17H26.5C20.7 17 16 20.9 16 25.8C16 30.7 20.7 34.4 26.5 34.4H37.5C43.3 34.4 48 38.1 48 43C48 47.9 43.3 51.5 37.5 51.5H20"
+    stroke="url(#smRoute)"
+    stroke-width="6.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    filter="url(#smGlow)"
+  />
+
+  <!-- Inner smart lane centerline -->
+  <path
+    d="M42.5 17H26.5C20.7 17 16 20.9 16 25.8C16 30.7 20.7 34.4 26.5 34.4H37.5C43.3 34.4 48 38.1 48 43C48 47.9 43.3 51.5 37.5 51.5H20.5"
+    stroke="#E0F7FA"
+    stroke-width="1.2"
+    stroke-linecap="round"
+    stroke-dasharray="3.5 5"
+    opacity="0.7"
+  />
+
+  <!-- Three connected route nodes -->
+  <circle cx="44" cy="17" r="4.6" fill="#080E19" stroke="#00D5D8" stroke-width="2.4"/>
+  <circle cx="32" cy="34.4" r="4.2" fill="#00D5D8" stroke="#080E19" stroke-width="1.8"/>
+  <circle cx="19" cy="51.5" r="4.6" fill="#080E19" stroke="#A78BFA" stroke-width="2.4"/>
+</svg>

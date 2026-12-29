@@ -1,0 +1,1223 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Operations Dashboard — SMARTMOVE AI</title>
+    <meta
+      name="description"
+      content="SMARTMOVE AI bus demand forecast and fleet allocation decision-support dashboard for public transport authorities and depot managers."
+    />
+    <link rel="icon" type="image/svg+xml" href="./assets/icons/smartmove-logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/styles.css" />
+    <link rel="stylesheet" href="./css/dashboard.css" />
+  </head>
+  <body class="dashboard-body">
+    <div class="app-shell" id="appShell">
+      <!-- Mobile drawer backdrop -->
+      <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+      <!-- Collapsible Dark Navy Sidebar -->
+      <aside class="sidebar" id="sidebar" aria-label="Dashboard sections">
+        <div class="sidebar-header">
+          <a href="./index.html" class="sidebar-brand" aria-label="SMARTMOVE AI Home">
+            <img src="./assets/icons/smartmove-logo-full.svg" alt="SMARTMOVE AI" class="logo-full" />
+            <img src="./assets/icons/smartmove-logo.svg" alt="SMARTMOVE AI" class="logo-compact" />
+          </a>
+
+          <button
+            type="button"
+            class="sidebar-collapse-btn"
+            id="sidebarCollapseBtn"
+            aria-label="Collapse sidebar"
+            title="Collapse or expand sidebar"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6"></path>
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="sidebar-close-btn"
+            id="sidebarCloseBtn"
+            aria-label="Close navigation menu"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg>
+          </button>
+        </div>
+
+        <nav class="sidebar-nav">
+          <span class="sidebar-group-label">Daily Planning</span>
+
+          <button type="button" class="nav-item is-active" data-section="overview" title="Overview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            </svg>
+            <span class="nav-label">Overview</span>
+          </button>
+
+          <button type="button" class="nav-item nav-item-primary" data-section="recommendations" title="Bus Allocation Recommendations">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 6v6"></path>
+              <path d="M15 6v6"></path>
+              <path d="M2 12h19.6"></path>
+              <path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"></path>
+              <circle cx="7" cy="18" r="2"></circle>
+              <path d="M9 18h5"></path>
+              <circle cx="16" cy="18" r="2"></circle>
+            </svg>
+            <span class="nav-label">Bus Recommendations</span>
+          </button>
+
+          <button type="button" class="nav-item" data-section="forecast" title="Passenger Demand Forecast">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 3v18h18"></path>
+              <path d="m19 9-5 5-4-4-3 3"></path>
+            </svg>
+            <span class="nav-label">Demand Forecast</span>
+          </button>
+
+          <button type="button" class="nav-item" data-section="routes" title="Route Analysis">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="6" cy="19" r="3"></circle>
+              <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"></path>
+              <circle cx="18" cy="5" r="3"></circle>
+            </svg>
+            <span class="nav-label">Route Analysis</span>
+          </button>
+
+          <button type="button" class="nav-item" data-section="stops" title="Stop Analysis">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+              <path d="M3 9h18"></path>
+              <path d="M3 15h18"></path>
+              <path d="M9 3v18"></path>
+              <path d="M15 3v18"></path>
+            </svg>
+            <span class="nav-label">Stop Analysis</span>
+          </button>
+
+          <button type="button" class="nav-item" data-section="simulation" title="Fleet Planning Scenarios">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" x2="20" y1="9" y2="9"></line>
+              <line x1="4" x2="20" y1="15" y2="15"></line>
+              <circle cx="9" cy="9" r="2.5" fill="#080E19"></circle>
+              <circle cx="15" cy="15" r="2.5" fill="#080E19"></circle>
+            </svg>
+            <span class="nav-label">Fleet Planning Scenarios</span>
+          </button>
+
+          <div class="sidebar-divider" aria-hidden="true"></div>
+          <span class="sidebar-group-label">System</span>
+
+          <button type="button" class="nav-item" data-section="settings" title="Settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1Z"></path>
+            </svg>
+            <span class="nav-label">Settings</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="sidebar-data-note">
+            <strong id="sidebarSourceTitle">Loading records…</strong>
+            <span id="sidebarSourceSub">Checking local files</span>
+          </div>
+          <div class="sidebar-footer-links">
+            <a href="./index.html" class="sidebar-footer-btn">Welcome</a>
+            <button type="button" id="signOutBtn" class="sidebar-footer-btn">Sign Out</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Area -->
+      <div class="main-area">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button
+              type="button"
+              class="menu-btn"
+              id="menuBtn"
+              aria-label="Open navigation menu"
+              aria-expanded="false"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" x2="20" y1="6" y2="6"></line>
+                <line x1="4" x2="20" y1="12" y2="12"></line>
+                <line x1="4" x2="20" y1="18" y2="18"></line>
+              </svg>
+            </button>
+            <div class="topbar-title-group">
+              <h1 class="topbar-title" id="topbarTitle">Overview</h1>
+              <span class="topbar-subtitle" id="topbarSubtitle">Daily passenger outlook, buses recommended, and routes needing attention</span>
+            </div>
+          </div>
+
+          <div class="topbar-right">
+            <div class="topbar-search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+              <input
+                type="search"
+                id="globalRouteSearch"
+                class="topbar-search-input"
+                placeholder="Jump to route (e.g. 219I)"
+                aria-label="Jump to bus route"
+                autocomplete="off"
+                aria-autocomplete="list"
+                aria-controls="globalRouteSuggestions"
+              />
+              <div class="autocomplete-list" id="globalRouteSuggestions" role="listbox" hidden></div>
+              <div class="search-feedback" id="globalSearchFeedback" role="alert" hidden></div>
+            </div>
+
+            <span class="topbar-date" id="topbarDate">--</span>
+
+            <!-- Notifications Dropdown -->
+            <div class="topbar-popover-wrap">
+              <button
+                type="button"
+                class="icon-btn"
+                id="notifBtn"
+                aria-label="View operational alerts and notices"
+                aria-expanded="false"
+              >
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path>
+                  <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path>
+                </svg>
+              </button>
+              <div class="dropdown-panel" id="notifPanel" hidden role="menu">
+                <div class="dropdown-header">Operational Notices</div>
+                <div id="notifContent" style="display:flex;flex-direction:column;gap:6px;">
+                  <div class="dropdown-note-item">Loading operational notices…</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Export Button -->
+            <button type="button" class="btn btn-outline btn-sm" id="exportActiveCsvBtn" title="Download current recommendations table as a spreadsheet (CSV)">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" x2="12" y1="15" y2="3"></line>
+              </svg>
+              <span class="btn-label">Export</span>
+            </button>
+
+            <!-- User Profile Menu -->
+            <div class="topbar-popover-wrap">
+              <button
+                type="button"
+                class="profile-btn"
+                id="profileBtn"
+                aria-expanded="false"
+                aria-label="User profile menu"
+              >
+                <span class="profile-avatar" id="profileAvatar">DP</span>
+                <span class="profile-name" id="topbarUser">Depot Manager</span>
+              </button>
+              <div class="dropdown-panel is-compact" id="profilePanel" hidden role="menu">
+                <div class="dropdown-header" id="profilePanelName">Depot Manager</div>
+                <button type="button" class="dropdown-action" data-quick-nav="settings">Settings</button>
+                <a href="./index.html" class="dropdown-action" style="display:block;">Welcome Page</a>
+                <button type="button" class="dropdown-action" id="profileSignOutBtn" style="color:#f87171;">Sign Out</button>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <main class="content-wrap">
+          <div id="globalErrorBanner" class="info-banner info-banner-error" hidden role="alert">
+            <div>
+              <strong>Data unavailable:</strong>
+              <span id="globalErrorText"></span>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="retryLoadBtn">Retry</button>
+          </div>
+
+          <div id="globalSectionError" class="info-banner info-banner-error" hidden role="alert">
+            <div>
+              <strong>Section display error:</strong>
+              <span id="globalSectionErrorText"></span>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="dismissSectionErrorBtn">Dismiss</button>
+          </div>
+
+          <div id="globalLoadingState" class="loading-state">
+            Loading passenger demand forecast and bus allocation recommendations…
+          </div>
+
+          <!-- ================================================================
+               SECTION 1: OVERVIEW
+               ================================================================ -->
+          <section id="section-overview" class="dashboard-section is-active" hidden>
+            <div class="info-banner info-banner-data">
+              <div>
+                <strong>Decision-Support Advisory:</strong> Recommendations below are prepared from
+                supplied forecast and fleet planning records. <strong>No buses are dispatched automatically</strong>
+                — final scheduling decisions remain with transport authorities and depot managers.
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" data-quick-nav="recommendations">
+                Review Bus Recommendations →
+              </button>
+            </div>
+
+            <div id="ovPartialDataNote" class="info-banner info-banner-muted" hidden role="status">
+              <span id="ovPartialDataNoteText"></span>
+              <button type="button" class="btn btn-outline btn-sm" data-retry-load>Retry</button>
+            </div>
+
+            <div class="kpi-grid">
+              <article class="kpi-card">
+                <div class="kpi-top-row">
+                  <span class="kpi-label">
+                    Routes Monitored
+                    <button type="button" class="info-tip" data-tip="Total bus routes included in the current demand forecast and allocation plan." aria-label="About Routes Monitored">i</button>
+                  </span>
+                  <span class="kpi-icon" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="19" r="2.5"></circle><path d="M8.5 19h8a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7H15"></path><circle cx="18" cy="5" r="2.5"></circle></svg>
+                  </span>
+                </div>
+                <span class="kpi-value tabular-nums" id="ovTotalRoutes">--</span>
+                <span class="kpi-meta" id="ovRoutesMeta">Active bus routes</span>
+              </article>
+
+              <article class="kpi-card">
+                <div class="kpi-top-row">
+                  <span class="kpi-label">
+                    Expected Passengers
+                    <button type="button" class="info-tip" data-tip="Total passengers expected across all monitored routes and service hours." aria-label="About Expected Passengers">i</button>
+                  </span>
+                  <span class="kpi-icon is-blue" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                  </span>
+                </div>
+                <span class="kpi-value tabular-nums" id="ovTotalDemand">--</span>
+                <span class="kpi-meta" id="ovDemandMeta">Across all active hours</span>
+              </article>
+
+              <article class="kpi-card">
+                <div class="kpi-top-row">
+                  <span class="kpi-label">
+                    Buses Recommended
+                    <button type="button" class="info-tip" data-tip="Sum of hourly bus trips recommended across all routes (also called bus-hour slots). A single bus can cover multiple hours during the day." aria-label="About Buses Recommended">i</button>
+                  </span>
+                  <span class="kpi-icon is-violet" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6v6M15 6v6M2 12h19.6M4 6h14l1.4 5-.8 2.8-3 .2H4V6Z"></path><circle cx="7" cy="18" r="2"></circle><circle cx="16" cy="18" r="2"></circle></svg>
+                  </span>
+                </div>
+                <span class="kpi-value tabular-nums" id="ovTotalBuses">--</span>
+                <span class="kpi-meta" id="ovBusesMeta">Highest hourly fleet: --</span>
+              </article>
+
+              <article class="kpi-card">
+                <div class="kpi-top-row">
+                  <span class="kpi-label">
+                    Passenger Service %
+                    <button type="button" class="info-tip" data-tip="Share of expected passengers that can be accommodated with the currently recommended buses and standard bus capacity (50 passengers per bus)." aria-label="About Passenger Service Percentage">i</button>
+                  </span>
+                  <span class="kpi-icon" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                  </span>
+                </div>
+                <span class="kpi-value tabular-nums" id="ovServiceRate">--</span>
+                <span class="kpi-meta" id="ovServiceMeta">Served vs not accommodated</span>
+              </article>
+            </div>
+
+            <!-- Routes & Hours Requiring Attention -->
+            <article class="panel">
+              <div class="panel-header">
+                <div class="panel-title-group">
+                  <h2 class="panel-title">Routes &amp; Hours Requiring Attention</h2>
+                  <span class="panel-subtitle">Priority service windows where expected passenger demand exceeds recommended bus space. Click any card to inspect.</span>
+                </div>
+                <span class="mono" id="overviewRecordCount" style="font-size:12px;color:#94a3b8;">--</span>
+              </div>
+              <div class="attention-grid" id="ovAttentionGrid"></div>
+            </article>
+
+            <!-- Hourly Demand Chart + Operational Insights -->
+            <div class="grid-2-wide">
+              <article class="panel">
+                <div class="panel-header">
+                  <div class="panel-title-group">
+                    <h2 class="panel-title">Hourly Expected Passengers vs. Bus Capacity</h2>
+                    <span class="panel-subtitle">Compare when passengers travel (cyan) against total available seats &amp; standing room (dashed violet).</span>
+                  </div>
+                </div>
+                <div class="chart-box">
+                  <canvas id="ovHourlyChart" aria-label="Line chart of expected passengers and recommended bus capacity by hour"></canvas>
+                </div>
+              </article>
+
+              <article class="panel">
+                <div class="panel-header">
+                  <div class="panel-title-group">
+                    <h2 class="panel-title">Operational Insights</h2>
+                    <span class="panel-subtitle">Plain-language guidance based strictly on the current forecast &amp; allocation records.</span>
+                  </div>
+                </div>
+                <div class="peak-highlight-box" id="ovPeakBox">
+                  <div class="peak-highlight-main">
+                    <span class="peak-highlight-kicker">Busiest Hour of the Day</span>
+                    <span class="peak-highlight-value" id="ovPeakHour">--</span>
+                  </div>
+                  <div style="text-align:right;">
+                    <div class="mono" style="font-size:15px;font-weight:700;color:#fbbf24;" id="ovPeakPax">--</div>
+                    <div style="font-size:12px;color:#94a3b8;">Expected passengers</div>
+                  </div>
+                </div>
+                <div class="insight-list" id="ovInsightsList"></div>
+              </article>
+            </div>
+
+            <div class="grid-2-wide">
+              <article class="panel">
+                <div class="panel-header">
+                  <div class="panel-title-group">
+                    <h2 class="panel-title">Expected Passengers vs. Served by Route</h2>
+                    <span class="panel-subtitle">Routes with a large gap between blue and cyan bars need extra buses or adjusted headways.</span>
+                  </div>
+                </div>
+                <div class="chart-box">
+                  <canvas id="ovRouteChart" aria-label="Bar chart comparing expected passengers and passengers served per route"></canvas>
+                </div>
+              </article>
+
+              <article class="panel">
+                <div class="panel-header">
+                  <div class="panel-title-group">
+                    <h2 class="panel-title">Capacity Status Summary</h2>
+                    <span class="panel-subtitle">
+                      Share of route-hours by crowding level
+                      <button type="button" class="info-tip" data-tip="Over Capacity means expected passengers exceed 100% of available bus space. Near Full is 80%–100%. Within Capacity is under 80%." aria-label="About capacity status levels">i</button>
+                    </span>
+                  </div>
+                </div>
+                <div class="chart-box chart-box-compact">
+                  <canvas id="ovStatusChart" aria-label="Doughnut chart of route-hour capacity statuses"></canvas>
+                </div>
+                <div class="summary-list" id="ovSummaryList"></div>
+              </article>
+            </div>
+          </section>
+
+          <!-- ================================================================
+               SECTION 2: BUS ALLOCATION RECOMMENDATIONS (Central Decision Feature)
+               ================================================================ -->
+          <section id="section-recommendations" class="dashboard-section" hidden>
+            <div class="info-banner info-banner-data">
+              <div>
+                <strong>Recommended Bus Allocation Plan:</strong> Use this table to review how many
+                buses are suggested for each route and hour, how many passengers can be served, and
+                where crowding may occur. Recommendations assist depot planning only.
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" data-quick-nav="simulation">
+                Test Fleet Scenarios →
+              </button>
+            </div>
+
+            <div class="kpi-grid">
+              <article class="kpi-card">
+                <span class="kpi-label">
+                  Over Capacity Hours
+                  <button type="button" class="info-tip" data-tip="Route-hours where expected passengers exceed 100% of the recommended buses' capacity. These deserve priority review." aria-label="About Over Capacity Hours">i</button>
+                </span>
+                <span class="kpi-value tabular-nums status-over" id="recOverCount">--</span>
+                <span class="kpi-meta">Needs priority review (&gt;100% full)</span>
+              </article>
+              <article class="kpi-card">
+                <span class="kpi-label">Near Full Hours</span>
+                <span class="kpi-value tabular-nums status-near" id="recNearCount">--</span>
+                <span class="kpi-meta">80% – 100% capacity used</span>
+              </article>
+              <article class="kpi-card">
+                <span class="kpi-label">Within Capacity Hours</span>
+                <span class="kpi-value tabular-nums status-normal" id="recNormCount">--</span>
+                <span class="kpi-meta">Under 80% capacity used</span>
+              </article>
+              <article class="kpi-card">
+                <span class="kpi-label">Not Accommodated</span>
+                <span class="kpi-value tabular-nums" id="recUnmetSum">--</span>
+                <span class="kpi-meta">Expected passengers left over</span>
+              </article>
+            </div>
+
+            <div class="status-guide-strip" aria-label="Capacity status explanations">
+              <div class="status-guide-item">
+                <strong class="status-normal">✓ Within Capacity (&lt; 80%)</strong>
+                Recommended buses provide enough space for expected passengers with comfortable headroom.
+              </div>
+              <div class="status-guide-item">
+                <strong class="status-near">● Near Capacity (80% – 100%)</strong>
+                Buses are close to full. Monitor boarding demand and keep standby support ready.
+              </div>
+              <div class="status-guide-item">
+                <strong class="status-over">▲ Over Capacity (&gt; 100%)</strong>
+                Expected demand exceeds available bus space. Priority review for extra buses or trips.
+              </div>
+              <div class="status-guide-item">
+                <strong class="status-muted">— Data Unavailable / Not Evaluated</strong>
+                Missing or unevaluated route-hour record. Never treated as zero demand.
+              </div>
+            </div>
+
+            <div id="recUnavailableNote" class="info-banner info-banner-muted" hidden role="status">
+              <span id="recUnavailableNoteText">Bus allocation recommendations are unavailable because allocation_results.csv could not be loaded.</span>
+              <button type="button" class="btn btn-outline btn-sm" data-retry-load>Retry</button>
+            </div>
+
+            <div class="toolbar">
+              <div class="toolbar-group">
+                <div class="control-field">
+                  <label for="recSearchInput">Search Route or Hour</label>
+                  <input id="recSearchInput" type="search" class="control-input" placeholder="e.g. 219I or 08:00" autocomplete="off" />
+                </div>
+                <div class="control-field">
+                  <label for="recRouteSelect">Filter by Route</label>
+                  <select id="recRouteSelect" class="control-select"></select>
+                </div>
+                <div class="control-field">
+                  <label for="recSortSelect">Order Table By</label>
+                  <select id="recSortSelect" class="control-select">
+                    <option value="default">Route &amp; Hour</option>
+                    <option value="unmetDesc">Most Potentially Not Accommodated</option>
+                    <option value="loadDesc">Highest Capacity Utilization</option>
+                    <option value="serviceAsc">Lowest Service %</option>
+                    <option value="busesDesc">Most Recommended Buses</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="segmented" role="tablist" aria-label="Filter by crowding level">
+                <button type="button" class="segmented-btn is-active" data-rec-status="ALL">All</button>
+                <button type="button" class="segmented-btn" data-rec-status="NORMAL">Within Capacity</button>
+                <button type="button" class="segmented-btn" data-rec-status="NEAR_CAPACITY">Near Capacity</button>
+                <button type="button" class="segmented-btn" data-rec-status="OVERCROWDED">Over Capacity</button>
+              </div>
+            </div>
+
+            <!-- Clickable row detail panel -->
+            <div class="rec-detail-drawer" id="recRowDetailPanel" hidden>
+              <div class="rec-detail-head">
+                <div>
+                  <h3 class="panel-title" id="recDetailTitle">Selected Route &amp; Hour</h3>
+                  <span class="panel-subtitle" id="recDetailStatusNote">--</span>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-outline btn-sm" id="recDetailOpenRouteBtn">View Route Details</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="recDetailCloseBtn">Close</button>
+                </div>
+              </div>
+              <div class="rec-detail-grid" id="recDetailGrid"></div>
+            </div>
+
+            <article class="panel">
+              <div class="panel-header">
+                <div class="panel-title-group">
+                  <h2 class="panel-title">Bus Allocation Recommendations</h2>
+                  <span class="panel-subtitle">Click any row for full details, including scheduled buses recorded vs. model recommendation. Click column headings to sort.</span>
+                </div>
+                <span class="kpi-meta" id="recActionNote"></span>
+              </div>
+              <div class="table-scroll table-scroll-sticky">
+                <table class="data-table data-table-compact">
+                  <thead>
+                    <tr>
+                      <th><button type="button" class="sort-btn" data-rec-col-sort="default">Route ↕</button></th>
+                      <th class="num">Hour</th>
+                      <th class="num">Expected Pax</th>
+                      <th class="num">
+                        <button type="button" class="sort-btn" data-rec-col-sort="busesDesc">Recommended Buses ↕</button>
+                        <button type="button" class="info-tip" data-tip="Model recommendation for this hour (distinct from scheduled buses recorded in the depot timetable)." aria-label="About Recommended Buses">i</button>
+                      </th>
+                      <th class="num">Can Be Accommodated</th>
+                      <th class="num">
+                        <button type="button" class="sort-btn" data-rec-col-sort="unmetDesc">Potentially Not Accommodated ↕</button>
+                        <button type="button" class="info-tip" data-tip="Expected passengers who may not fit on the currently recommended buses during this hour." aria-label="About Passengers Potentially Not Accommodated">i</button>
+                      </th>
+                      <th class="num">
+                        <button type="button" class="sort-btn" data-rec-col-sort="loadDesc">Utilization ↕</button>
+                        <button type="button" class="info-tip" data-tip="Expected passengers divided by total capacity of recommended buses. Above 100% indicates crowding risk." aria-label="About Capacity Utilization">i</button>
+                      </th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recTableBody"></tbody>
+                </table>
+              </div>
+              <div class="table-footer">
+                <span id="recTableSummary">Showing -- records</span>
+                <div class="pagination">
+                  <button type="button" class="btn btn-outline btn-sm" id="recPrevBtn">Previous</button>
+                  <span class="mono" id="recPageIndicator">Page 1</span>
+                  <button type="button" class="btn btn-outline btn-sm" id="recNextBtn">Next</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <div class="panel-title-group">
+                  <h2 class="panel-title" id="recChartTitle">Passengers Served vs. Not Accommodated</h2>
+                  <span class="panel-subtitle">Cyan shows passengers accommodated by recommended buses; red shows remaining unserved demand.</span>
+                </div>
+              </div>
+              <div class="chart-box">
+                <canvas id="recStackedChart" aria-label="Stacked bar chart comparing passengers served and not accommodated"></canvas>
+              </div>
+            </article>
+          </section>
+
+          <!-- ================================================================
+               SECTION 3: PASSENGER DEMAND FORECAST
+               ================================================================ -->
+          <section id="section-forecast" class="dashboard-section" hidden>
+            <div id="forecastUnavailableNote" class="info-banner info-banner-muted" hidden role="status">
+              <span id="forecastUnavailableNoteText">Passenger demand forecast data is unavailable because route_hour_predictions.csv could not be loaded.</span>
+              <button type="button" class="btn btn-outline btn-sm" data-retry-load>Retry</button>
+            </div>
+            <div class="toolbar">
+              <div class="toolbar-group">
+                <div class="control-field">
+                  <label for="forecastRouteSelect">Choose Route</label>
+                  <select id="forecastRouteSelect" class="control-select"></select>
+                </div>
+                <div class="control-field">
+                  <label for="forecastWindowSelect">Time of Day</label>
+                  <select id="forecastWindowSelect" class="control-select">
+                    <option value="all">All Active Hours</option>
+                    <option value="early">Early Morning (00:00 – 06:00)</option>
+                    <option value="morning">Morning Rush (06:00 – 11:00)</option>
+                    <option value="midday">Midday (11:00 – 16:00)</option>
+                    <option value="evening">Evening Rush (16:00 – 21:00)</option>
+                    <option value="late">Late Night (21:00 – 23:00)</option>
+                  </select>
+                </div>
+                <div class="control-field">
+                  <label for="forecastPeakSelect">
+                    Highlight Peak Hours
+                    <button type="button" class="info-tip" data-tip="Marks hours as 'Peak' when expected passengers reach at least this percentage of the busiest hour." aria-label="About Peak Hour Highlighting">i</button>
+                  </label>
+                  <select id="forecastPeakSelect" class="control-select">
+                    <option value="75">75% of busiest hour</option>
+                    <option value="80" selected>80% of busiest hour</option>
+                    <option value="85">85% of busiest hour</option>
+                    <option value="90">90% of busiest hour</option>
+                  </select>
+                </div>
+              </div>
+              <div class="kpi-meta" id="forecastPeakCallout">Peak hour summary loading…</div>
+            </div>
+
+            <!-- High vs Low Demand Comparison -->
+            <div class="comparison-pair">
+              <div class="comp-card is-high">
+                <div>
+                  <div class="comp-card-label">Busiest Hour (Peak Demand)</div>
+                  <div class="comp-card-title" id="forecastHighHour">--</div>
+                </div>
+                <div class="comp-card-sub" id="forecastHighSub">-- expected passengers</div>
+              </div>
+              <div class="comp-card is-low">
+                <div>
+                  <div class="comp-card-label">Quietest Active Hour</div>
+                  <div class="comp-card-title" id="forecastLowHour">--</div>
+                </div>
+                <div class="comp-card-sub" id="forecastLowSub">-- expected passengers</div>
+              </div>
+            </div>
+
+            <article class="panel">
+              <div class="panel-header">
+                <div class="panel-title-group">
+                  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                    <h2 class="panel-title" id="forecastChartTitle">Passenger Demand Forecast</h2>
+                    <span class="scope-label is-combined" id="forecastScopeLabel">Combined — All Routes</span>
+                  </div>
+                  <span class="panel-subtitle">Amber bars highlight peak-demand hours needing closer attention; cyan bars show regular hours. Gaps indicate missing dataset hours, not zero demand.</span>
+                </div>
+              </div>
+              <div class="missing-hours-note" id="forecastMissingNote" hidden></div>
+              <div class="chart-box chart-box-tall">
+                <canvas id="forecastHourlyChart" aria-label="Bar chart of expected hourly passengers with peak hours highlighted"></canvas>
+              </div>
+            </article>
+
+            <div class="grid-2">
+              <article class="panel">
+                <div class="panel-header">
+                  <div class="panel-title-group">
+                    <h2 class="panel-title">Expected Passengers by Route</h2>
+                    <span class="panel-subtitle">Click any route row to update the chart above and inspect its peak hour.</span>
+                  </div>
+                </div>
+                <div class="table-scroll">
+                  <table class="data-table" style="min-width:520px;">
+                    <thead>
+                      <tr>
+                        <th>Route</th>
+                        <th class="num">Hours Active</th>
+                        <th class="num">Peak Hour</th>
+                        <th class="num">Peak Demand</th>
+                        <th class="num">Daily Total</th>
+                        <th class="num">Avg / Hour</th>
+                      </tr>
+                    </thead>
+                    <tbody id="forecastTableBody"></tbody>
+                  </table>
+                </div>
+              </article>
+
+              <article class="panel">
+                <div class="panel-header">
+                  <div class="panel-title-group">
+                    <h2 class="panel-title" id="forecastDetailTitle">Hourly Forecast Breakdown</h2>
+                    <span class="panel-subtitle">Expected passengers for the selected route and time window.</span>
+                  </div>
+                </div>
+                <div class="table-scroll" style="max-height:360px;overflow-y:auto;">
+                  <table class="data-table" style="min-width:360px;">
+                    <thead>
+                      <tr>
+                        <th>Route</th>
+                        <th class="num">Hour</th>
+                        <th class="num">Expected Passengers</th>
+                        <th>Level</th>
+                      </tr>
+                    </thead>
+                    <tbody id="forecastDetailBody"></tbody>
+                  </table>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- ================================================================
+               SECTION 4: ROUTE ANALYSIS
+               ================================================================ -->
+          <section id="section-routes" class="dashboard-section" hidden>
+            <div class="toolbar">
+              <div class="toolbar-group">
+                <div class="control-field search-autocomplete" style="min-width:240px;">
+                  <label for="routeSearchInput">Find Route</label>
+                  <div class="route-find-row">
+                    <input
+                      id="routeSearchInput"
+                      type="search"
+                      class="control-input"
+                      placeholder="e.g. 219I, 10H, 5K, 1…"
+                      autocomplete="off"
+                      aria-autocomplete="list"
+                      aria-controls="routeSearchSuggestions"
+                      style="flex:1;min-width:170px;"
+                    />
+                    <button type="button" class="btn btn-outline btn-sm" id="routeClearBtn" hidden>Clear Filter</button>
+                  </div>
+                  <div class="autocomplete-list" id="routeSearchSuggestions" role="listbox" hidden></div>
+                  <div class="search-feedback" id="routeNotFoundMsg" role="alert" hidden></div>
+                </div>
+                <div class="control-field">
+                  <label for="routeSortSelect">Order Routes By</label>
+                  <select id="routeSortSelect" class="control-select">
+                    <option value="totalDemandRaw">Highest Expected Passengers</option>
+                    <option value="avgLoadRatio">Highest Route Utilization</option>
+                    <option value="servicePercentage">Lowest Service %</option>
+                    <option value="route">Route Number (A → Z)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="segmented" role="tablist" aria-label="Route comparison metric">
+                <button type="button" class="segmented-btn is-active" data-route-metric="totalDemandRaw">Expected Passengers</button>
+                <button type="button" class="segmented-btn" data-route-metric="avgLoadRatio">Capacity Utilization</button>
+                <button type="button" class="segmented-btn" data-route-metric="servicePercentage">Passengers Served %</button>
+              </div>
+            </div>
+
+            <!-- Dedicated Selected Route Summary Panel -->
+            <article class="panel route-detail-panel" id="selectedRoutePanel" hidden>
+              <div class="panel-header">
+                <div class="panel-title-group">
+                  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                    <h2 class="panel-title" id="selectedRouteTitle">Route Details</h2>
+                    <span class="scope-label" id="selectedRouteTier">--</span>
+                  </div>
+                  <span class="panel-subtitle" id="selectedRouteSubtitle">Filtered view showing only this route across charts, summary, and performance table.</span>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-outline btn-sm" id="openRouteRecsBtn">View Bus Recommendations →</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="selectedRouteClearBtn">Show All Routes</button>
+                </div>
+              </div>
+              <div class="route-detail-kpis" id="selectedRouteKpis"></div>
+              <div class="missing-hours-note" id="selectedRouteMissingNote" hidden></div>
+              <div class="chart-box">
+                <canvas id="routeSelectedHourlyChart" aria-label="Hourly expected passengers and recommended bus capacity for the selected route"></canvas>
+              </div>
+            </article>
+
+            <!-- Schematic Corridor Network Diagram -->
+            <article class="panel">
+              <div class="panel-header">
+                <div class="panel-title-group">
+                  <h2 class="panel-title">Routes Grouped by Passenger Demand</h2>
+                  <span class="panel-subtitle">Click any route circle to open its full route details and filter this page. Larger circles indicate higher expected daily demand.</span>
+                </div>
+              </div>
+              <div class="schematic-wrap" id="schematicRouteContainer"></div>
+            </article>
+
+            <!-- Route Summary Cards -->
+            <div class="route-cards-grid" id="routeSummaryCards"></div>
+
+            <div class="grid-2">
+              <article class="panel">
+                <div class="panel-header">
+                  <div class="panel-title-group">
+                    <h2 class="panel-title" id="routeBarTitle">Expected Passengers Across Routes</h2>
+                    <span class="panel-subtitle">Easy side-by-side view of passenger load and coverage across monitored corridors.</span>
+                  </div>
+                </div>
+                <div class="chart-box">
+                  <canvas id="routeCompareBarChart" aria-label="Bar chart comparing metrics across routes"></canvas>
+                </div>
+              </article>
+
+              <article class="panel">
+                <div class="panel-header">
+                  <div class="panel-title-group">
+                    <h2 class="panel-title">Compare Hourly Patterns</h2>
+                    <span class="panel-subtitle">Pick up to 4 routes to see when each route gets busy during the day.</span>
+                  </div>
+                </div>
+                <div class="route-selector-bar" id="routeCompareToggles"></div>
+                <div class="chart-box chart-box-compact">
+                  <canvas id="routeMultiLineChart" aria-label="Multi-line chart comparing hourly expected passengers across selected routes"></canvas>
+                </div>
+              </article>
+            </div>
+
+            <article class="panel">
+              <div class="panel-header">
+                <div class="panel-title-group">
+                  <h2 class="panel-title">Route Performance Overview</h2>
+                  <span class="panel-subtitle">Summary of expected passengers, recommended buses, and hours over capacity for each route.</span>
+                </div>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Route</th>
+                      <th class="num">Expected Passengers</th>
+                      <th class="num">
+                        Buses Recommended
+                        <button type="button" class="info-tip" data-tip="Total hourly bus slots recommended across all active hours on this route." aria-label="About Buses Recommended">i</button>
+                      </th>
+                      <th class="num">Buses Scheduled</th>
+                      <th class="num">Passengers Served</th>
+                      <th class="num">Not Accommodated</th>
+                      <th class="num">Service %</th>
+                      <th class="num">Peak Utilization</th>
+                      <th class="num">Over Capacity Hrs</th>
+                    </tr>
+                  </thead>
+                  <tbody id="routeAnalysisTableBody"></tbody>
+                </table>
+              </div>
+            </article>
+          </section>
+
+          <!-- ================================================================
+               SECTION 5: STOP ANALYSIS
+               ================================================================ -->
+          <section id="section-stops" class="dashboard-section" hidden>
+            <div class="info-banner info-banner-demo" role="note">
+              <div>
+                <strong>Illustrative Demo Breakdown:</strong> Detailed stop-by-stop boarding counts
+                were not provided in the source files. Each hour column adds up exactly to the real
+                expected passengers for that route, while the stop names and shares are demo examples.
+              </div>
+            </div>
+
+            <div id="stopsUnavailableNote" class="info-banner info-banner-muted" hidden role="status">
+              <span id="stopsUnavailableNoteText">Stop analysis requires route_hour_predictions.csv, which could not be loaded.</span>
+              <button type="button" class="btn btn-outline btn-sm" data-retry-load>Retry</button>
+            </div>
+
+            <div class="toolbar">
+              <div class="toolbar-group">
+                <div class="control-field">
+                  <label for="stopRouteSelect">Choose Route</label>
+                  <select id="stopRouteSelect" class="control-select"></select>
+                </div>
+                <div class="control-field">
+                  <label for="stopWindowSelect">Time of Day</label>
+                  <select id="stopWindowSelect" class="control-select">
+                    <option value="all">All Active Hours</option>
+                    <option value="morning">Morning (04:00 – 11:00)</option>
+                    <option value="midday">Midday (11:00 – 17:00)</option>
+                    <option value="evening">Evening (17:00 – 23:00)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="heatmap-legend" aria-label="Heatmap color guide">
+                <span id="heatmapMinLabel" class="mono">Low (0)</span>
+                <div class="heatmap-scale" aria-hidden="true">
+                  <span class="heatmap-swatch" style="background:#142238;"></span>
+                  <span class="heatmap-swatch" style="background:#1e3a5f;"></span>
+                  <span class="heatmap-swatch" style="background:#167dff;"></span>
+                  <span class="heatmap-swatch" style="background:#5b5bd6;"></span>
+                  <span class="heatmap-swatch" style="background:#009fa8;"></span>
+                  <span class="heatmap-swatch" style="background:#00d5d8;"></span>
+                </div>
+                <span id="heatmapMaxLabel" class="mono">High</span>
+                <span class="legend-note">Stronger, brighter colors represent higher expected passenger demand.</span>
+              </div>
+            </div>
+
+            <article class="panel">
+              <div class="panel-header">
+                <div class="panel-title-group">
+                  <h2 class="panel-title" id="stopHeatmapTitle">Stop Demand by Hour (Illustrative Demo)</h2>
+                  <span class="panel-subtitle">Hover over any square to see the stop name, time of day, and estimated boarding volume.</span>
+                </div>
+              </div>
+              <div class="heatmap-wrap" id="stopHeatmapContainer"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <div class="panel-title-group">
+                  <h2 class="panel-title">Busiest Stops on This Route (Demo Example)</h2>
+                  <span class="panel-subtitle">Total estimated daily boardings across active service hours.</span>
+                </div>
+              </div>
+              <div class="chart-box">
+                <canvas id="stopTotalsChart" aria-label="Horizontal bar chart showing busiest demo stops for the selected route"></canvas>
+              </div>
+            </article>
+          </section>
+
+          <!-- ================================================================
+               SECTION 6: FLEET PLANNING SCENARIOS
+               ================================================================ -->
+          <section id="section-simulation" class="dashboard-section" hidden>
+            <div class="info-banner info-banner-demo" role="note">
+              <div>
+                <strong>Illustrative Planning Scenario:</strong> Estimates below are calculated in
+                your browser to help explore "what-if" fleet changes. They are <strong>not</strong>
+                official optimizer schedules and do not modify depot plans.
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="simResetBtn">Reset to Current Plan</button>
+            </div>
+
+            <div id="simUnavailableNote" class="info-banner info-banner-muted" hidden role="status">
+              <span id="simUnavailableNoteText">Fleet planning scenarios require allocation_results.csv, which could not be loaded.</span>
+              <button type="button" class="btn btn-outline btn-sm" data-retry-load>Retry</button>
+            </div>
+
+            <article class="panel">
+              <div class="panel-header">
+                <div class="panel-title-group">
+                  <h2 class="panel-title">Fleet Planning Scenarios</h2>
+                  <span class="panel-subtitle">Adjust available buses and bus capacity to see how service coverage may improve or decline.</span>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" id="runSimulationBtn">
+                  Compare Scenario
+                </button>
+              </div>
+
+              <div class="sim-controls-grid">
+                <div class="slider-control">
+                  <div class="slider-header">
+                    <label for="simFleetSlider">
+                      Available Fleet (Buses per Hour)
+                      <button type="button" class="info-tip" data-tip="Maximum number of buses on the road at the same time during any single hour across the selected routes." aria-label="About Available Fleet Size">i</button>
+                    </label>
+                    <input type="number" id="simFleetNumber" class="slider-number" min="10" max="260" step="1" value="20" />
+                  </div>
+                  <input type="range" id="simFleetSlider" class="range-input" min="10" max="260" step="1" value="20" />
+                  <div class="slider-ticks">
+                    <span>10 buses</span>
+                    <span>Current peak: 20</span>
+                    <span>260 buses</span>
+                  </div>
+                </div>
+
+                <div class="slider-control">
+                  <div class="slider-header">
+                    <label for="simCapSlider">
+                      Capacity per Bus (Passengers)
+                      <button type="button" class="info-tip" data-tip="Total seats plus safe standing space on one bus. Standard single-deck buses typically carry around 50 passengers." aria-label="About Capacity per Bus">i</button>
+                    </label>
+                    <input type="number" id="simCapNumber" class="slider-number" min="25" max="120" step="5" value="50" />
+                  </div>
+                  <input type="range" id="simCapSlider" class="range-input" min="25" max="120" step="5" value="50" />
+                  <div class="slider-ticks">
+                    <span>25 pax</span>
+                    <span>Current standard: 50</span>
+                    <span>120 pax</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="toolbar-group" style="padding-top: 10px; border-top: 1px solid var(--border-subtle);">
+                <div class="control-field">
+                  <label for="simStrategySelect">How to Share Buses</label>
+                  <select id="simStrategySelect" class="control-select">
+                    <option value="proportional" selected>Prioritize Busiest Routes</option>
+                    <option value="equal">Split Evenly Across Routes</option>
+                  </select>
+                </div>
+                <div class="control-field">
+                  <label for="simRouteSelect">Route Scope</label>
+                  <select id="simRouteSelect" class="control-select"></select>
+                </div>
+                <span class="kpi-meta" id="simLastRunNote" style="padding-bottom:9px;">Showing current baseline · Move sliders to test a scenario</span>
+              </div>
+
+              <div class="scenario-assumptions" id="simAssumptionsGrid">
+                <div class="mini-kpi">
+                  <span class="mini-kpi-label">Current Fleet Assumption</span>
+                  <span class="mini-kpi-value" id="simCurrFleetVal">--</span>
+                  <span class="mini-kpi-sub">Peak buses / hour in CSV</span>
+                </div>
+                <div class="mini-kpi">
+                  <span class="mini-kpi-label">Modified Fleet Assumption</span>
+                  <span class="mini-kpi-value" id="simModFleetVal" style="color:var(--cyan);">--</span>
+                  <span class="mini-kpi-sub">Illustrative scenario setting</span>
+                </div>
+                <div class="mini-kpi">
+                  <span class="mini-kpi-label">Current Bus Capacity</span>
+                  <span class="mini-kpi-value" id="simCurrCapVal">--</span>
+                  <span class="mini-kpi-sub">Passengers per bus in CSV</span>
+                </div>
+                <div class="mini-kpi">
+                  <span class="mini-kpi-label">Modified Bus Capacity</span>
+                  <span class="mini-kpi-value" id="simModCapVal" style="color:var(--cyan);">--</span>
+                  <span class="mini-kpi-sub">Illustrative scenario setting</span>
+                </div>
+              </div>
+
+              <div class="scenario-explain" id="simPlainSummary">
+                Adjust available fleet size or bus capacity above to preview the estimated impact on passenger service. Browser-side estimates are illustrative only and never change real depot schedules.
+              </div>
+            </article>
+
+            <div class="kpi-grid kpi-grid-5">
+              <article class="kpi-card">
+                <span class="kpi-label">Scenario Service %</span>
+                <span class="kpi-value tabular-nums" id="simServiceRate">--</span>
+                <span class="kpi-meta" id="simServiceDelta">vs current plan</span>
+              </article>
+              <article class="kpi-card">
+                <span class="kpi-label">Passengers Served</span>
+                <span class="kpi-value tabular-nums" id="simServed">--</span>
+                <span class="kpi-meta" id="simServedDelta">vs current plan</span>
+              </article>
+              <article class="kpi-card">
+                <span class="kpi-label">Not Accommodated</span>
+                <span class="kpi-value tabular-nums" id="simUnmet">--</span>
+                <span class="kpi-meta" id="simUnmetDelta">vs current plan</span>
+              </article>
+              <article class="kpi-card">
+                <span class="kpi-label">Over Capacity Hrs</span>
+                <span class="kpi-value tabular-nums" id="simOvercrowded">--</span>
+                <span class="kpi-meta" id="simOverDelta">vs current plan</span>
+              </article>
+              <article class="kpi-card">
+                <span class="kpi-label">Avg Utilization</span>
+                <span class="kpi-value tabular-nums" id="simAvgLoad">--</span>
+                <span class="kpi-meta" id="simLoadDelta">vs current plan</span>
+              </article>
+            </div>
+
+            <div class="grid-2">
+              <article class="panel">
+                <div class="panel-header">
+                  <div class="panel-title-group">
+                    <h2 class="panel-title">Current Plan vs. Scenario by Route</h2>
+                    <span class="panel-subtitle">Percentage of expected passengers served under each plan.</span>
+                  </div>
+                </div>
+                <div class="chart-box">
+                  <canvas id="simServiceChart" aria-label="Grouped bar chart comparing current plan and scenario service percentages"></canvas>
+                </div>
+              </article>
+
+              <article class="panel">
+                <div class="panel-header">
+                  <div class="panel-title-group">
+                    <h2 class="panel-title">Passengers Not Accommodated by Hour</h2>
+                    <span class="panel-subtitle">Lower blue curve means fewer passengers left waiting during busy periods.</span>
+                  </div>
+                </div>
+                <div class="chart-box">
+                  <canvas id="simUnmetChart" aria-label="Line chart comparing current plan and scenario unaccommodated passengers"></canvas>
+                </div>
+              </article>
+            </div>
+
+            <article class="panel">
+              <div class="panel-header">
+                <div class="panel-title-group">
+                  <h2 class="panel-title">Route-by-Hour Scenario Comparison (Illustrative)</h2>
+                  <span class="panel-subtitle">Compare the current recommended bus count with the exploratory scenario.</span>
+                </div>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Route</th>
+                      <th class="num">Hour</th>
+                      <th class="num">Expected Pax</th>
+                      <th class="num">Current Buses</th>
+                      <th class="num">Scenario Buses</th>
+                      <th class="num">Served</th>
+                      <th class="num">Not Accommodated</th>
+                      <th class="num">Service %</th>
+                      <th class="num">Utilization</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="simTableBody"></tbody>
+                </table>
+              </div>
+              <div class="table-footer">
+                <span id="simTableSummary">Showing -- records</span>
+                <div class="pagination">
+                  <button type="button" class="btn btn-outline btn-sm" id="simPrevBtn">Previous</button>
+                  <span class="mono" id="simPageIndicator">Page 1</span>
+                  <button type="button" class="btn btn-outline btn-sm" id="simNextBtn">Next</button>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <!-- ================================================================
+               SECTION 7: SETTINGS
+               ================================================================ -->
+          <section id="section-settings" class="dashboard-section" hidden>
+            <div class="info-banner info-banner-data">
+              <div>
+                <strong>Display Settings:</strong> Options below are saved only in this browser.
+                Data comes from the supplied local CSV records until a live transport backend API
+                is connected inside <code>frontend/js/api.js</code>.
+              </div>
+            </div>
+
+            <div class="settings-grid">
+              <article class="panel">
+                <div class="panel-header">
+                  <div class="panel-title-group">
+                    <h2 class="panel-title">Display Preferences</h2>
+                    <span class="panel-subtitle">Adjust defaults for easier reading</span>
+                  </div>
+                </div>
+                <div class="setting-row">
+                  <div>
+                    <strong>Peak Hour Highlight Level</strong>
+                    <span>Controls when hours are colored amber on demand charts</span>
+                  </div>
+                  <select id="settingPeakThreshold" class="control-select">
+                    <option value="75">75%</option>
+                    <option value="80" selected>80%</option>
+                    <option value="85">85%</option>
+                    <option value="90">90%</option>
+                  </select>
+                </div>
+                <div class="setting-row">
+                  <div>
+                    <strong>Rows Shown Per Table Page</strong>
+                    <span>Applies to Bus Recommendations and Scenario tables</span>
+                  </div>
+                  <select id="settingPageSize" class="control-select">
+                    <option value="15">15 rows</option>
+                    <option value="20" selected>20 rows</option>
+                    <option value="35">35 rows</option>
+                    <option value="50">50 rows</option>
+                  </select>
+                </div>
+                <div class="setting-row">
+                  <div>
+                    <strong>Compact Sidebar</strong>
+                    <span>Use narrow icon-only sidebar on desktop screens</span>
+                  </div>
+                  <input type="checkbox" id="settingCollapseSidebar" style="width:18px;height:18px;accent-color:var(--cyan);" />
+                </div>
+              </article>
+
+              <article class="panel">
+                <div class="panel-header">
+                  <div class="panel-title-group">
+                    <h2 class="panel-title">Data Source Summary</h2>
+                    <span class="panel-subtitle">Active source read from configuration</span>
+                  </div>
+                </div>
+                <div class="summary-list">
+                  <div class="summary-row">
+                    <span class="summary-row-label">Active Mode</span>
+                    <span class="summary-row-value" id="settingModeVal">csv</span>
+                  </div>
+                  <div class="summary-row">
+                    <span class="summary-row-label">Demand Forecast File</span>
+                    <span class="summary-row-value" id="settingPredStatus" style="font-size:12px;">route_hour_predictions.csv</span>
+                  </div>
+                  <div class="summary-row">
+                    <span class="summary-row-label">Bus Allocation File</span>
+                    <span class="summary-row-value" id="settingAllocStatus" style="font-size:12px;">allocation_results.csv</span>
+                  </div>
+                  <div class="summary-row">
+                    <span class="summary-row-label">Live Backend Connection</span>
+                    <span class="summary-row-value" style="color:var(--text-muted);">Not connected</span>
+                  </div>
+                </div>
+                <div style="padding-top:10px;display:flex;gap:10px;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-outline btn-sm" id="reloadCsvBtn">Reload Data Files</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="clearLocalPrefsBtn">Reset Preferences</button>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- Persistent Authority Decision-Support Note -->
+          <footer class="authority-note" role="contentinfo">
+            <div>
+              <strong>Operational Notice:</strong> SMARTMOVE AI is a planning and decision-support tool. It does <strong>not</strong> automatically dispatch or control buses. All final scheduling and fleet deployment decisions remain with transport authorities and depot managers.
+            </div>
+            <span style="color:#64748b;">Read-only supplied data · Demo scenarios clearly marked</span>
+          </footer>
+        </main>
+      </div>
+    </div>
+
+    <div id="heatmapTooltip" class="heatmap-tooltip" hidden></div>
+
+    <script src="./assets/vendor/chart.umd.min.js"></script>
+    <script src="./js/api.js"></script>
+    <script src="./js/charts.js"></script>
+    <script src="./js/dashboard.js"></script>
+  </body>
+</html>

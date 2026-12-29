@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign In — SMARTMOVE AI</title>
+    <meta
+      name="description"
+      content="Sign in to access the SMARTMOVE AI smart mobility demand forecasting and fleet allocation dashboard."
+    />
+    <link rel="icon" type="image/svg+xml" href="./assets/icons/smartmove-logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/styles.css" />
+    <link rel="stylesheet" href="./css/auth.css" />
+  </head>
+  <body class="auth-body">
+    <!-- Left Photorealistic Transportation Panel -->
+    <aside class="auth-visual-panel" aria-label="SMARTMOVE AI smart city transit showcase">
+      <img
+        src="./assets/images/auth_electric_bus_vertical.jpg"
+        alt="Modern electric public transport bus arriving at a sleek illuminated transit station at night"
+        class="auth-visual-photo"
+        loading="eager"
+      />
+      <div class="auth-visual-scrim" aria-hidden="true"></div>
+
+      <div class="auth-visual-top">
+        <a href="./index.html" class="auth-brand-link" aria-label="SMARTMOVE AI home">
+          <img src="./assets/icons/smartmove-logo-full.svg" alt="SMARTMOVE AI" style="width:auto;height:36px;" />
+        </a>
+      </div>
+
+      <div class="auth-visual-bottom">
+        <span class="auth-visual-eyebrow">Smart Mobility Platform</span>
+        <h2 class="auth-visual-headline">Smarter Routes. Better Mobility.</h2>
+        <p class="auth-visual-caption">
+          Forecast hourly passenger demand and review Google OR-Tools fleet allocation
+          recommendations inside one unified transit workspace.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Right Glassmorphism Login Form Panel -->
+    <main class="auth-form-panel">
+      <div class="auth-form-container">
+        <a href="./index.html" class="auth-back-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 18-6-6 6-6"></path>
+          </svg>
+          Back to Home
+        </a>
+
+        <section class="auth-card" aria-labelledby="loginHeading">
+          <div class="auth-card-brand">
+            <img src="./assets/icons/smartmove-logo.svg" alt="" width="24" height="24" />
+            <span>SMARTMOVE AI</span>
+          </div>
+
+          <div class="auth-card-header">
+            <h1 id="loginHeading">Welcome Back</h1>
+            <p>Access your smart mobility dashboard.</p>
+          </div>
+
+         <div class="auth-notice" role="note">
+  <strong>Secure Login:</strong> Sign in using your registered SMARTMOVE AI account.
+</div>
+
+          <div id="authStatusBanner" class="auth-status-banner" hidden role="status" aria-live="polite"></div>
+
+          <form id="loginForm" class="auth-form" novalidate>
+            <div class="form-field">
+              <label for="loginEmail">Email</label>
+              <input
+                type="email"
+                id="loginEmail"
+                name="email"
+                class="form-input"
+                placeholder="name@organization.com"
+                autocomplete="email"
+                required
+              />
+              <span class="field-error" id="loginEmailError" aria-live="polite"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="loginPassword">Password</label>
+              <div class="input-wrap">
+                <input
+                  type="password"
+                  id="loginPassword"
+                  name="password"
+                  class="form-input has-toggle"
+                  placeholder="Enter your password"
+                  autocomplete="current-password"
+                  required
+                />
+                <button
+                  type="button"
+                  class="password-toggle"
+                  data-toggle-password="loginPassword"
+                  aria-label="Show password"
+                ></button>
+              </div>
+              <span class="field-error" id="loginPasswordError" aria-live="polite"></span>
+            </div>
+
+            <div class="auth-form-row">
+              <label class="checkbox-label" for="rememberMe">
+                <input type="checkbox" id="rememberMe" name="rememberMe" />
+                <span>Remember me</span>
+              </label>
+              <button type="button" id="demoFillBtn" class="auth-helper-btn">
+                Fill demo email
+              </button>
+            </div>
+
+            <div class="auth-actions">
+              <button type="submit" class="btn btn-primary btn-lg">Sign In</button>
+            </div>
+          </form>
+
+          <p class="auth-switch">
+            New to SMARTMOVE AI?
+            <a href="./register.html">Create Account</a>
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <script src="./js/auth.js"></script>
+  </body>
+</html>

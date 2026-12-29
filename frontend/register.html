@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Account — SMARTMOVE AI</title>
+    <meta
+      name="description"
+      content="Create a demo planner profile to preview the SMARTMOVE AI smart mobility dashboard."
+    />
+    <link rel="icon" type="image/svg+xml" href="./assets/icons/smartmove-logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/styles.css" />
+    <link rel="stylesheet" href="./css/auth.css" />
+  </head>
+  <body class="auth-body">
+    <!-- Left Photorealistic Transportation Panel -->
+    <aside class="auth-visual-panel" aria-label="SMARTMOVE AI smart city transit showcase">
+      <img
+        src="./assets/images/auth_electric_bus_vertical.jpg"
+        alt="Modern electric public transport bus arriving at a sleek illuminated transit station at night"
+        class="auth-visual-photo"
+        loading="eager"
+      />
+      <div class="auth-visual-scrim" aria-hidden="true"></div>
+
+      <div class="auth-visual-top">
+        <a href="./index.html" class="auth-brand-link" aria-label="SMARTMOVE AI home">
+          <img src="./assets/icons/smartmove-logo-full.svg" alt="SMARTMOVE AI" style="width:auto;height:36px;" />
+        </a>
+      </div>
+
+      <div class="auth-visual-bottom">
+        <span class="auth-visual-eyebrow">Planner Onboarding</span>
+        <h2 class="auth-visual-headline">Intelligent fleet allocation starts here.</h2>
+        <p class="auth-visual-caption">
+          Explore corridor demand peaks, overcrowding indicators, and what-if fleet capacity
+          trade-offs across your city's bus network.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Right Glassmorphism Registration Form Panel -->
+    <main class="auth-form-panel">
+      <div class="auth-form-container">
+        <a href="./login.html" class="auth-back-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 18-6-6 6-6"></path>
+          </svg>
+          Back to Sign In
+        </a>
+
+        <section class="auth-card" aria-labelledby="registerHeading">
+          <div class="auth-card-brand">
+            <img src="./assets/icons/smartmove-logo.svg" alt="" width="24" height="24" />
+            <span>SMARTMOVE AI</span>
+          </div>
+
+          <div class="auth-card-header">
+            <h1 id="registerHeading">Create Account</h1>
+            <p>Set up a demo profile to preview the platform.</p>
+          </div>
+
+          <div class="auth-notice" role="note">
+            <strong>Notice:</strong> Frontend-only validation — accounts and passwords are not
+            stored or authenticated until connected to the backend API.
+          </div>
+
+          <div id="authStatusBanner" class="auth-status-banner" hidden role="status" aria-live="polite"></div>
+
+          <form id="registerForm" class="auth-form" novalidate>
+            <div class="form-field">
+              <label for="regName">Full name</label>
+              <input
+                type="text"
+                id="regName"
+                name="name"
+                class="form-input"
+                placeholder="e.g. Ananya Rao"
+                autocomplete="name"
+                required
+              />
+              <span class="field-error" id="regNameError" aria-live="polite"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="regEmail">Email</label>
+              <input
+                type="email"
+                id="regEmail"
+                name="email"
+                class="form-input"
+                placeholder="name@organization.com"
+                autocomplete="email"
+                required
+              />
+              <span class="field-error" id="regEmailError" aria-live="polite"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="regPassword">Password</label>
+              <div class="input-wrap">
+                <input
+                  type="password"
+                  id="regPassword"
+                  name="password"
+                  class="form-input has-toggle"
+                  placeholder="Create a password (min 6 characters)"
+                  autocomplete="new-password"
+                  required
+                />
+                <button
+                  type="button"
+                  class="password-toggle"
+                  data-toggle-password="regPassword"
+                  aria-label="Show password"
+                ></button>
+              </div>
+              <span class="field-error" id="regPasswordError" aria-live="polite"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="regConfirmPassword">Confirm password</label>
+              <div class="input-wrap">
+                <input
+                  type="password"
+                  id="regConfirmPassword"
+                  name="confirmPassword"
+                  class="form-input has-toggle"
+                  placeholder="Re-enter your password"
+                  autocomplete="new-password"
+                  required
+                />
+                <button
+                  type="button"
+                  class="password-toggle"
+                  data-toggle-password="regConfirmPassword"
+                  aria-label="Show password"
+                ></button>
+              </div>
+              <span class="field-error" id="regConfirmPasswordError" aria-live="polite"></span>
+            </div>
+
+            <div class="auth-actions">
+              <button type="submit" class="btn btn-primary btn-lg">Create Account</button>
+            </div>
+          </form>
+
+          <p class="auth-switch">
+            Already have an account?
+            <a href="./login.html">Sign In</a>
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <script src="./js/auth.js"></script>
+  </body>
+</html>
