@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SMARTMOVE AI — Smarter Routes. Better Mobility.</title>
+    <meta
+      name="description"
+      content="AI-Based Bus Demand Prediction and Fleet Allocation System — intelligent public transit planning powered by machine learning and Google OR-Tools."
+    />
+    <link rel="icon" type="image/svg+xml" href="./assets/icons/smartmove-logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body class="welcome-body">
+    <!-- Clean Top Navigation (Logo top-left, links top-right) -->
+    <header class="cinema-header">
+      <div class="cinema-header-inner">
+        <a href="./index.html" class="cinema-brand" aria-label="SMARTMOVE AI home">
+          <img src="./assets/icons/smartmove-logo-full.svg" alt="SMARTMOVE AI" style="width:auto;height:36px;" />
+        </a>
+
+        <nav class="cinema-nav" aria-label="Primary navigation">
+          <a href="#platform">Platform</a>
+          <a href="./dashboard.html">Dashboard</a>
+          <a href="./login.html">Login</a>
+          <a href="./register.html">Register</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Full-Screen Cinematic Hero -->
+      <section class="cinema-hero">
+        <div class="cinema-bg-media" aria-hidden="true">
+          <img
+            src="./assets/images/hero_electric_bus_night.jpg"
+            alt="Modern electric public transport bus driving along an illuminated smart-city avenue at night"
+            class="cinema-bg-photo"
+            loading="eager"
+          />
+        </div>
+        <div class="cinema-scrim" aria-hidden="true"></div>
+        <div class="cinema-ambient-glow" aria-hidden="true"></div>
+
+        <!-- Subtle Cyan Road Light Trails -->
+        <div class="road-trail-layer" aria-hidden="true">
+          <div class="road-trail-beam"></div>
+        </div>
+        <div class="road-trail-layer is-secondary" aria-hidden="true">
+          <div class="road-trail-beam"></div>
+        </div>
+
+        <div class="cinema-content">
+          <div class="cinema-copy">
+            <span class="cinema-kicker">Intelligent Public Transit Analytics</span>
+            <h1 class="cinema-title">
+              SMARTMOVE <span class="cinema-title-accent">AI</span>
+            </h1>
+            <p class="cinema-tagline">Smarter Routes. Better Mobility.</p>
+            <p class="cinema-description">
+              Predict hourly passenger demand across urban bus corridors and evaluate optimal fleet
+              allocations powered by machine learning and Google OR-Tools—designed as a clear
+              decision-support platform for transit teams.
+            </p>
+            <div class="cinema-actions">
+              <a href="./login.html" class="btn btn-primary btn-lg">Get Started</a>
+              <a href="./dashboard.html" class="btn btn-outline btn-lg">Explore Dashboard</a>
+            </div>
+            <p class="cinema-meta">
+              <span>Decision-support system</span>
+              <span aria-hidden="true">·</span>
+              <span>Supplied CSV outputs</span>
+              <span aria-hidden="true">·</span>
+              <span>No automated bus dispatch</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Real CSV Metrics Band -->
+      <section class="cinema-metrics-band" aria-label="Dataset summary from supplied CSV files">
+        <div class="metrics-strip">
+          <div class="metrics-strip-item">
+            <span class="metrics-strip-label">Monitored Bus Routes</span>
+            <span class="metrics-strip-value tabular-nums" id="metricRoutes">--</span>
+            <span class="metrics-strip-meta">From supplied CSV output</span>
+          </div>
+          <div class="metrics-strip-item">
+            <span class="metrics-strip-label">Predicted Passenger Demand</span>
+            <span class="metrics-strip-value tabular-nums" id="metricDemand">--</span>
+            <span class="metrics-strip-meta">Total across active hours</span>
+          </div>
+          <div class="metrics-strip-item">
+            <span class="metrics-strip-label">Allocated Bus-Hours</span>
+            <span class="metrics-strip-value tabular-nums" id="metricAlloc">--</span>
+            <span class="metrics-strip-meta">OR-Tools baseline result</span>
+          </div>
+          <div class="metrics-strip-item">
+            <span class="metrics-strip-label">Baseline Service Rate</span>
+            <span class="metrics-strip-value tabular-nums" id="metricService">--</span>
+            <span class="metrics-strip-meta" id="metricSourceNote">Loading CSV summary…</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Platform Overview -->
+      <section class="landing-section" id="platform">
+        <div class="section-heading-block">
+          <span class="section-kicker">How It Works</span>
+          <h2 class="section-title">Data-driven transit planning, from forecast to allocation</h2>
+          <p class="section-subcopy">
+            SMARTMOVE AI separates the Python modeling pipeline from the browser interface, letting
+            planners review forecasts, overcrowding risks, and fleet capacity trade-offs in one
+            clean workspace.
+          </p>
+        </div>
+
+        <div class="workflow-grid">
+          <article class="workflow-card">
+            <span class="workflow-card-num">01</span>
+            <h3>Passenger Demand Prediction</h3>
+            <p>
+              Visualizes hourly predicted ridership per route from
+              <code>route_hour_predictions.csv</code> so peak travel windows stand out clearly.
+            </p>
+            <div class="workflow-card-foot">Input · route_hour_predictions.csv</div>
+          </article>
+
+          <article class="workflow-card">
+            <span class="workflow-card-num">02</span>
+            <h3>OR-Tools Fleet Allocation</h3>
+            <p>
+              Presents bus assignments, capacity served, unmet demand, load ratios, and overcrowding
+              statuses directly from <code>allocation_results.csv</code>.
+            </p>
+            <div class="workflow-card-foot">Output · allocation_results.csv</div>
+          </article>
+
+          <article class="workflow-card">
+            <span class="workflow-card-num">03</span>
+            <h3>Interactive Scenario Testing</h3>
+            <p>
+              Compare baseline service rates against hypothetical fleet sizes and bus capacities
+              using a clearly labelled frontend demo simulation before re-running the solver.
+            </p>
+            <div class="workflow-card-foot">Future ready · Python FastAPI config</div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <span>SMARTMOVE AI · Bus Demand Prediction &amp; Fleet Allocation System</span>
+        <div class="footer-links">
+          <a href="./login.html">Login</a>
+          <a href="./register.html">Register</a>
+          <a href="./dashboard.html">Explore Dashboard</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./js/api.js"></script>
+    <script src="./js/welcome.js"></script>
+  </body>
+</html>
